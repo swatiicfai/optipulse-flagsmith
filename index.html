@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OptiPulse AI | Flagsmith A/B Experimentation Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="top-nav">
+      <div class="brand-group">
+        <div class="logo-mark">⚡</div>
+        <div class="brand-titles">
+          <h1>OptiPulse AI</h1>
+          <span class="sub-pill">Flagsmith Experimentation • Track 1</span>
+        </div>
+      </div>
+
+      <!-- Live Flagsmith Status Indicators -->
+      <div class="flagsmith-meta">
+        <div id="env-badge" class="badge local">
+          <span class="badge-dot purple"></span> Flagsmith Mode
+        </div>
+        <div class="meta-tag">
+          <span class="meta-label">Identity:</span>
+          <span id="identity-badge" class="meta-val">anon_init</span>
+        </div>
+        <div class="meta-tag">
+          <span class="meta-label">Flag [onboarding_flow_v1]:</span>
+          <span id="flag-value-badge" class="meta-val highlight">evaluating...</span>
+        </div>
+        <div id="variant-badge" class="badge control">
+          Variant A: Instant Studio
+        </div>
+      </div>
+    </header>
+
+    <!-- Global Controls Bar -->
+    <section class="controls-bar">
+      <div class="controls-left">
+        <button id="btn-randomize-identity" class="btn btn-secondary btn-sm" title="Assigns a new random identity to test 50/50 deterministic hashing">
+          🎲 New User Identity
+        </button>
+        <span class="divider"></span>
+        <button id="btn-force-control" class="btn btn-ghost btn-sm" title="Preview Variant A">
+          Force Variant A
+        </button>
+        <button id="btn-force-treatment" class="btn btn-ghost btn-sm" title="Preview Variant B">
+          Force Variant B
+        </button>
+      </div>
+
+      <div class="controls-right">
+        <details class="env-dropdown">
+          <summary class="btn btn-outline btn-sm">🔑 Flagsmith Cloud Key</summary>
+          <div class="dropdown-panel">
+            <p class="dropdown-hint">Connect your live Flagsmith project environment key:</p>
+            <div class="input-with-button">
+              <input type="text" id="env-key-input" placeholder="e.g. sR4nC92kFw...">
+              <button id="btn-connect-live" class="btn btn-primary btn-sm">Connect</button>
+            </div>
+            <small class="note">Self-contained high-fidelity simulator runs automatically without a key.</small>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav">
+      <button id="tab-app" class="tab-btn active">
+        <span class="tab-icon">✨</span> Prompt Studio (Live App)
+      </button>
+      <button id="tab-experiment" class="tab-btn">
+        <span class="tab-icon">📊</span> Experimentation & Traffic Simulator
+      </button>
+      <button id="tab-logs" class="tab-btn">
+        <span class="tab-icon">📡</span> Flagsmith Event Telemetry
+      </button>
+    </nav>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+      
+      <!-- VIEW 1: THE CORE APP (VARIANT A vs VARIANT B) -->
+      <section id="view-app" class="view-panel">
+        
+        <!-- VARIANT A: Instant Studio (Control) -->
+        <div id="variant-control-container" class="variant-box">
+          <div class="variant-header">
+            <div class="variant-title-wrap">
+              <span class="variant-tag control-tag">Variant A • Control</span>
+              <h2>Instant Prompt Studio</h2>
+              <p class="variant-desc">Direct single-input prompt refinement. Low guidance, traditional blank-canvas experience.</p>
+            </div>
+            <div class="traffic-split-badge">50% Traffic Split</div>
+          </div>
+
+          <div class="editor-card">
+            <label for="raw-prompt-input" class="input-label">Enter Draft Prompt or Objective:</label>
+            <textarea id="raw-prompt-input" class="textarea-main" rows="5" placeholder="e.g. Write a script to monitor microservices and report API failure rate..."></textarea>
+            
+            <div class="card-footer">
+              <span class="hint-text">Refines raw prompt into optimized production prompt structure.</span>
+              <button id="btn-optimize-control" class="btn btn-primary">
+                ⚡ Optimize Prompt
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VARIANT B: Guided 3-Step Wizard (Treatment) -->
+        <div id="variant-treatment-container" class="variant-box hidden">
+          <div class="variant-header">
+            <div class="variant-title-wrap">
+              <span class="variant-tag treatment-tag">Variant B • Treatment</span>
+              <h2>Guided 3-Step Persona Wizard</h2>
+              <p class="variant-desc">Interactive role-based onboarding to eliminate blank-canvas paralysis and maximize conversion.</p>
+            </div>
+            <div class="traffic-split-badge">50% Traffic Split</div>
+          </div>
+
+          <!-- Wizard Stepper Indicators -->
+          <div class="stepper-nav">
+            <div class="step-pill active" data-step="1">
+              <span class="step-num">1</span> Persona
+            </div>
+            <div class="step-line"></div>
+            <div class="step-pill" data-step="2">
+              <span class="step-num">2</span> Objective
+            </div>
+            <div class="step-line"></div>
+            <div class="step-pill" data-step="3">
+              <span class="step-num">3</span> Configuration
+            </div>
+          </div>
+
+          <!-- Wizard Step 1: Persona Selection -->
+          <div id="wizard-step-1" class="wizard-step-content">
+            <h3 class="step-heading">Step 1: Select Your Operating Role</h3>
+            <div class="card-grid">
+              <div class="choice-card persona-card selected" data-persona="Software Engineer">
+                <span class="choice-icon">💻</span>
+                <h4>Software Engineer</h4>
+                <p>Code synthesis, debugging, architectural patterns, and testing.</p>
+              </div>
+              <div class="choice-card persona-card" data-persona="Product Manager">
+                <span class="choice-icon">📋</span>
+                <h4>Product Manager</h4>
+                <p>PRDs, user stories, acceptance criteria, and feature specs.</p>
+              </div>
+              <div class="choice-card persona-card" data-persona="Data Scientist">
+                <span class="choice-icon">📈</span>
+                <h4>Data Scientist</h4>
+                <p>Data modeling, statistical pipelines, ML evals, and SQL.</p>
+              </div>
+              <div class="choice-card persona-card" data-persona="DevOps / Cloud Specialist">
+                <span class="choice-icon">☁️</span>
+                <h4>Cloud Specialist</h4>
+                <p>Kubernetes, CI/CD pipelines, Terraform, and cloud reliability.</p>
+              </div>
+            </div>
+            <div class="step-actions">
+              <button id="btn-wizard-next-1" class="btn btn-primary">Next: Choose Objective →</button>
+            </div>
+          </div>
+
+          <!-- Wizard Step 2: Goal Selection -->
+          <div id="wizard-step-2" class="wizard-step-content hidden">
+            <h3 class="step-heading">Step 2: Choose Primary Objective</h3>
+            <div class="card-grid">
+              <div class="choice-card goal-card selected" data-goal="Code Optimization & Refactoring">
+                <span class="choice-icon">⚡</span>
+                <h4>Code Optimization</h4>
+                <p>Enhance algorithmic efficiency, remove bottlenecks, clean structure.</p>
+              </div>
+              <div class="choice-card goal-card" data-goal="System Architecture & Threat Modeling">
+                <span class="choice-icon">🛡️</span>
+                <h4>Security & Architecture</h4>
+                <p>Defensive design, API security, and distributed scalability.</p>
+              </div>
+              <div class="choice-card goal-card" data-goal="Automated Test Suite Generation">
+                <span class="choice-icon">🧪</span>
+                <h4>Test Automation</h4>
+                <p>Edge-case coverage, unit tests, integration assertions.</p>
+              </div>
+              <div class="choice-card goal-card" data-goal="API Documentation & Specifications">
+                <span class="choice-icon">📖</span>
+                <h4>Documentation</h4>
+                <p>Clear endpoint contracts, OpenAPI schemas, and developer guides.</p>
+              </div>
+            </div>
+            <div class="step-actions split">
+              <button id="btn-wizard-back-2" class="btn btn-secondary">← Back</button>
+              <button id="btn-wizard-next-2" class="btn btn-primary">Next: Finalize Input →</button>
+            </div>
+          </div>
+
+          <!-- Wizard Step 3: Format & Input -->
+          <div id="wizard-step-3" class="wizard-step-content hidden">
+            <h3 class="step-heading">Step 3: Define Format & Input Details</h3>
+            <div class="card-grid-small">
+              <div class="choice-card format-card selected" data-format="Structured Markdown with Code Blocks">
+                <h4>Markdown + Code</h4>
+              </div>
+              <div class="choice-card format-card" data-format="Strict JSON Schema Payload">
+                <h4>JSON Schema</h4>
+              </div>
+              <div class="choice-card format-card" data-format="Executive Bulleted Summary">
+                <h4>Executive Bullets</h4>
+              </div>
+            </div>
+
+            <div class="editor-card mt-4">
+              <label for="wizard-prompt-input" class="input-label">Task Context or Prompt Draft:</label>
+              <textarea id="wizard-prompt-input" class="textarea-main" rows="4" placeholder="e.g. Build an exponential backoff retry mechanism with circuit breaker in TypeScript..."></textarea>
+            </div>
+
+            <div class="step-actions split">
+              <button id="btn-wizard-back-3" class="btn btn-secondary">← Back</button>
+              <button id="btn-optimize-treatment" class="btn btn-primary">⚡ Generate Tailored Prompt</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHARED OUTPUT & CONVERSION SECTION -->
+        <div id="output-section" class="output-box hidden">
+          <div class="output-header">
+            <div class="output-title">
+              <span class="status-indicator-dot"></span>
+              <h3>Engineered Prompt Result</h3>
+            </div>
+            <button id="btn-copy-prompt" class="btn btn-success btn-sm">
+              📋 Copy & Use Prompt (Record Conversion)
+            </button>
+          </div>
+          <div class="output-content">
+            <pre id="output-prompt-text" class="prompt-display"></pre>
+          </div>
+          <div class="output-footer">
+            <span class="conversion-pill">🎯 Primary Metric: `conversion_completed` event fires to Flagsmith on copy!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: EXPERIMENTATION DASHBOARD & SIMULATOR -->
+      <section id="view-experiment" class="view-panel hidden">
+        <div class="dashboard-header">
+          <div>
+            <h2>Flagsmith Experimentation Analytics</h2>
+            <p class="dashboard-desc">Bayesian A/B test results comparing <strong>Variant A (Instant Studio)</strong> vs <strong>Variant B (Guided Wizard)</strong>.</p>
+          </div>
+          <div class="experiment-actions">
+            <button id="btn-simulate-100" class="btn btn-primary btn-sm">⚡ Simulate 100 Visitors</button>
+            <button id="btn-simulate-500" class="btn btn-accent btn-sm">🚀 Simulate 500 Visitors</button>
+            <button id="btn-reset-experiment" class="btn btn-ghost btn-sm">Reset</button>
+          </div>
+        </div>
+
+        <!-- Simulation Progress Indicator -->
+        <div class="sim-progress-box">
+          <div class="progress-track">
+            <div id="sim-progress-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <span id="sim-progress-text" class="progress-status">Ready to simulate synthetic traffic</span>
+        </div>
+
+        <!-- Significance Alert Banner -->
+        <div id="sig-banner" class="sig-banner neutral">
+          ℹ️ Ready to run experiment. Click "Simulate 100 Visitors" to generate synthetic traffic with Flagsmith event tracking.
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-overview-grid">
+          <!-- Total Sessions -->
+          <div class="stat-card">
+            <span class="stat-label">Total Unique Visitors</span>
+            <div id="stat-total-sessions" class="stat-number">0</div>
+            <span class="stat-sub">50/50 Deterministic Traffic Split</span>
+          </div>
+
+          <!-- Bayesian Win Probability -->
+          <div class="stat-card highlight-card">
+            <span class="stat-label">Bayesian Win Probability</span>
+            <div id="stat-win-prob" class="stat-number highlight-text">50.0%</div>
+            <span class="stat-sub">P(Variant B > Variant A)</span>
+          </div>
+
+          <!-- Relative Lift -->
+          <div class="stat-card">
+            <span class="stat-label">Estimated Relative Lift</span>
+            <div id="stat-relative-lift" class="stat-number green-text">0.0%</div>
+            <span class="stat-sub">Primary Metric: `conversion_completed`</span>
+          </div>
+        </div>
+
+        <!-- Variant Comparison Table -->
+        <div class="comparison-table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Variant</th>
+                <th>Flagsmith Flag Value</th>
+                <th>Impressions</th>
+                <th>Conversions</th>
+                <th>Conversion Rate</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="table-variant-title">
+                    <span class="dot control"></span> Variant A (Instant Studio)
+                  </div>
+                </td>
+                <td><code>variant_control</code></td>
+                <td id="stat-control-imp">0</td>
+                <td id="stat-control-conv">0</td>
+                <td id="stat-control-rate" class="rate-val">0.0%</td>
+                <td><span class="badge control">Baseline</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="table-variant-title">
+                    <span class="dot treatment"></span> Variant B (Guided Wizard)
+                  </div>
+                </td>
+                <td><code>variant_treatment</code></td>
+                <td id="stat-treatment-imp">0</td>
+                <td id="stat-treatment-conv">0</td>
+                <td id="stat-treatment-rate" class="rate-val highlight">0.0%</td>
+                <td><span class="badge treatment">Treatment</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Experiment Details Documentation Box -->
+        <div class="experiment-doc-card">
+          <h3>🔬 Track 1 Experiment Specifications</h3>
+          <div class="doc-grid">
+            <div class="doc-item">
+              <strong>Core Hypothesis:</strong>
+              <p>Empty-state prompt editors introduce high cognitive load and blank-canvas paralysis. Guiding users through a structured 3-step persona wizard increases end-to-end task completion by >30% without sacrificing user satisfaction.</p>
+            </div>
+            <div class="doc-item">
+              <strong>Feature Flag Configuration:</strong>
+              <p>Multivariate feature flag <code>onboarding_flow_v1</code> configured in Flagsmith with a 50/50 traffic split evaluated deterministically via user identity hashing.</p>
+            </div>
+            <div class="doc-item">
+              <strong>Primary Success Metric:</strong>
+              <p><code>conversion_completed</code> tracked via Flagsmith SDK when a user triggers copy or export of the engineered output.</p>
+            </div>
+            <div class="doc-item">
+              <strong>Statistical Significance Method:</strong>
+              <p>Bayesian conjugate Beta-Binomial posterior analysis ($1,000$ Monte Carlo samples) evaluating $P(\text{Treatment} > \text{Control}) \ge 95\%$.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: FLAGSMITH EVENT TELEMETRY LOGS -->
+      <section id="view-logs" class="view-panel hidden">
+        <div class="dashboard-header">
+          <div>
+            <h2>Flagsmith Telemetry & Event Stream</h2>
+            <p class="dashboard-desc">Live JSON event payloads emitted to the Flagsmith SDK during user sessions and experiment runs.</p>
+          </div>
+        </div>
+
+        <div id="logs-list" class="logs-container">
+          <div class="empty-log">No telemetry events recorded yet.</div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Action logged</div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Built for <strong>Toggle Wars: The Flagsmith Experimentation Hackathon</strong> • Track 1: Test Something Real</p>
+      <div class="footer-links">
+        <span>Powered by Flagsmith Experimentation & Node.js</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

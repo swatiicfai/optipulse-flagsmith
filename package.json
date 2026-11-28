@@ -1,0 +1,23 @@
+{
+  "name": "optipulse-ai",
+  "version": "1.0.0",
+  "description": "OptiPulse AI - Smart Prompt Studio with Flagsmith A/B Experimentation & Synthetic Traffic Engine (WeMakeDevs Flagsmith Hackathon Track 1)",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve -s . -l 3000",
+    "test": "node tests/flagsmith-experiment.test.js",
+    "simulate": "node scripts/simulate_flagsmith.js"
+  },
+  "keywords": [
+    "flagsmith",
+    "experimentation",
+    "feature-flags",
+    "ab-testing",
+    "synthetic-traffic",
+    "wemakedevs",
+    "toggle-wars"
+  ],
+  "author": "Swati (PromptWars & ToggleWars)",
+  "license": "MIT"
+}
